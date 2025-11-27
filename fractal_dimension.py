@@ -228,7 +228,7 @@ def analyze_cells(image_path, upscale_factor):
     return np.array(boundary_fractal_dims), np.array(filled_fractal_dims), img, labeled_cells
 
 # Example usage
-image_path = 'image3_cropped_cropped.png'
+image_path = 'Images/image3_cropped4.png'
 
 # Analyze cells and get fractal dimensions with upscaling
 boundary_fds, filled_fds, original_img, labeled_cells = analyze_cells(image_path, UPSCALING_FACTOR)

@@ -6,17 +6,32 @@ from skimage.feature import peak_local_max
 
 def CCL(img):
 
-    # --- Threshold to binary ---
-    # white borders = 255, cell interior = 0
-    _, binary = cv2.threshold(img, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    blur = cv2.GaussianBlur(img, (11, 11), 0)
 
-    # --- Invert so cells become white ---
-    inv = cv2.bitwise_not(binary)
+    # ----------------------------------------------------------
+    # 3. Otsu threshold BUT SHIFTED LOWER
+    # ----------------------------------------------------------
+    # Otsu chooses a threshold, we subtract a small offset (15–30)
+    otsu_val, otsu_bin = cv2.threshold(
+        blur, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
 
-    # --- Connected Component Labeling ---
-    num_labels, labels = cv2.connectedComponents(inv)
+    lower_val = max(0, otsu_val)   # <-- shift threshold lower
+    _, bin_low = cv2.threshold(blur, lower_val, 255, cv2.THRESH_BINARY)
 
-    print("Number of cells found:", num_labels - 1)
+    # Invert so cells = white
+    inv = cv2.bitwise_not(bin_low)
+
+    # ----------------------------------------------------------
+    # 4. Remove tiny noise (light opening)
+    # ----------------------------------------------------------
+    kernel = np.ones((3,3), np.uint8)
+    clean = cv2.morphologyEx(inv, cv2.MORPH_OPEN, kernel, iterations=1)
+
+    # ----------------------------------------------------------
+    # 5. Connected components
+    # ----------------------------------------------------------
+    num_labels, labels = cv2.connectedComponents(clean)
+    print("Cells detected =", num_labels - 1)
     
     return labels, num_labels
 

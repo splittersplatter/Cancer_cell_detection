@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-def plot(boundary_fds, filled_fds, original_img, labeled_cells, UPSCALING_FACTOR):
+def plot(boundary_fds, filled_fds, original_img, labeled_cells):
     
     # Analyze cells and get fractal dimensions with upscaling
     #print(labeled_cells[0])
@@ -48,7 +48,6 @@ def plot(boundary_fds, filled_fds, original_img, labeled_cells, UPSCALING_FACTOR
     # Print statistics
     print(f"\n{'='*60}")
     print(f"BOUNDARY FRACTAL DIMENSION (Cell Perimeter):")
-    print(f"Calculated using {UPSCALING_FACTOR}x Upscaling & Watershed")
     print(f"{'='*60}")
     if len(boundary_fds) > 0:
         print(f"Mean: {np.mean(boundary_fds):.3f}")
@@ -61,7 +60,6 @@ def plot(boundary_fds, filled_fds, original_img, labeled_cells, UPSCALING_FACTOR
 
     print(f"\n{'='*60}")
     print(f"FILLED CELL FRACTAL DIMENSION (Cell Area):")
-    print(f"Calculated using {UPSCALING_FACTOR}x Upscaling & Watershed")
     print(f"{'='*60}")
     if len(filled_fds) > 0:
         print(f"Mean: {np.mean(filled_fds):.3f}")
